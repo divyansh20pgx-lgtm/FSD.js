@@ -97,14 +97,8 @@ grid-column-start: 1;
     background-color: red;
 }
 .box3{
-/* height: 400px;
-    width: 300px; */
-    border: 1px dotted brown;
-    background-color: cyan;
-}
-/* .box4{
 height: 400px;
     width: 300px;
     border: 1px dotted brown;
-    background-color: yellow;
-} */
+    background-color: cyan;
+}
