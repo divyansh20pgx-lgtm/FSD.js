@@ -1,12 +1,12 @@
-// function greetings(name) {
-//     return `Hello, ${name}!`;
-// }
-// console.log(greetings("World"));
-// const data=(msg)=>{
-//     return `Hello, ${msg}!`;
-// }
-// data("World");
-// console.log(data("World"));
+function greetings(name) {
+    return `Hello, ${name}!`;
+}
+console.log(greetings("World"));
+const data=(msg)=>{
+    return `Hello, ${msg}!`;
+}
+data("World");
+console.log(data("World"));
 
 function selectlanguage(lang){
     let data;
