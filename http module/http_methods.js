@@ -1,30 +1,25 @@
-const http = require('http');
-const fs = require('fs');
+const http = require("http");
 
 const server = http.createServer((req, res) => {
-  console.log('server is created');
+  console.log("Server is created");
 
-  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  if (req.url === "/") {
+    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.end("Hello from Home Page");
+  } else if (req.url === "/config") {
+    const configData = { appName: "FSD Server", port: 3000 };
+    console.log(configData);
 
-  if (req.url === '/config') {
-    fs.readFile('data.txt', 'utf-8', (err, data) => {
-      if (err) {
-        console.log(err);
-        res.end('Error reading file');
-        return;
-      }
-
-      console.log(data);
-      res.end(data);
-    });
-    return;
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(configData));
+  } else {
+    res.writeHead(404, { "Content-Type": "text/plain" });
+    res.end("404 Page Not Found");
   }
-
-  res.end('Hello from Home Page');
 });
 
-server.listen(3000, '127.0.0.1', () => {
-  console.log('server is running on http://127.0.0.1:3000/');
+server.listen(3000, "127.0.0.1", () => {
+  console.log("Server is running on http://127.0.0.1:3000/");
 });
 
 
